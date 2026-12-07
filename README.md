@@ -17,3 +17,7 @@ O processamento aceita eventos fora de ordem e deduplica por tipo e id dentro do
 ## Resultado reproduzido
 
 O lote de demonstração fecha a primeira linha em 100 unidades mesmo com uma repetição. A segunda linha tem saldo de duas unidades a receber em relação à nota. A terceira requer investigação por ausência de pedido e nota.
+
+## Entrega acima do faturado
+
+No teste com 100 unidades faturadas e duas entregas de 70 e 36, o relatório registrou 106 unidades recebidas e saldo de −6. Reenviar o segundo evento manteve o mesmo total e a linha em revisão. Uma entrada como `[null]` agora rejeita o lote com código 2 e uma mensagem sobre o formato do evento.
