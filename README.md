@@ -2,6 +2,19 @@
 
 Um pedido de 100 unidades chega em duas entregas. O registro da segunda entrega é reenviado. O conferente precisa saber quanto entrou e quais linhas exigem contagem física. Este programa compara o pedido, a nota e os recebimentos e emite um relatório JSON por linha.
 
+## Teste com dados públicos
+
+No processo 177/2024 do CRCMG, a ordem 12462 pede **duas caixas de 50 canetas**, a nota fiscal registra **100 unidades** e o atesto confirma o recebimento das duas caixas. O conciliador fechou a linha com saldo zero. Reenviar o atesto em teste manteve o total em 100. [Pedido, atesto e nota no processo oficial](https://crcmg.org.br/wp-content/uploads/2024/11/PROCESSO-COMPLETO-8.pdf#page=15)
+
+O verificador lê o PDF por página, obtém o fator de conversão do próprio pedido e envia à função `conciliar` os três eventos em unidades de caneta. O pedido está na página 15, o atesto na 16 e a nota na 17. A repetição do atesto foi introduzida na execução para testar duplicidade. [Resultado da execução](validacao/resultado.json) · [Verificação no GitHub Actions](https://github.com/danielgermano-data/concilia-recebimentos/actions/workflows/dados-publicos.yml)
+
+<details>
+<summary>Reproduzir com Python 3.12</summary>
+
+Instale as dependências com `python -m pip install pypdf==6.14.2`. Na raiz do repositório, execute `python validacao/executar.py`.
+
+</details>
+
 ## Executar com Python 3.11+
 
 ~~~sh

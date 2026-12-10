@@ -1,0 +1,45 @@
+{
+  "fonte": "https://crcmg.org.br/wp-content/uploads/2024/11/PROCESSO-COMPLETO-8.pdf",
+  "sha256": "099e5ecac93f3fc1e89f71f6465d27aa3c3f124a264cfbfecf75b688fdea51f7",
+  "unidade": "caneta",
+  "eventos": [
+    {
+      "tipo": "pedido",
+      "id": "crcmg-177-p15",
+      "linha": "12462-caneta-azul",
+      "quantidade": 100
+    },
+    {
+      "tipo": "nota",
+      "id": "crcmg-177-p17",
+      "linha": "12462-caneta-azul",
+      "quantidade": 100
+    },
+    {
+      "tipo": "recebimento",
+      "id": "crcmg-177-p16",
+      "linha": "12462-caneta-azul",
+      "quantidade": 100
+    }
+  ],
+  "controle": "reenvio local do atesto",
+  "resultado": {
+    "linhas": [
+      {
+        "linha": "12462-caneta-azul",
+        "pedido": 100,
+        "nota": 100,
+        "recebimento": 100,
+        "saldo_a_receber": 0,
+        "resultado": "conciliado",
+        "motivos": []
+      }
+    ],
+    "repeticoes_ignoradas": [
+      {
+        "tipo": "recebimento",
+        "id": "crcmg-177-p16"
+      }
+    ]
+  }
+}
