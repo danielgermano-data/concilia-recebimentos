@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import re
 import sys
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 from pypdf import PdfReader
 
@@ -17,7 +17,7 @@ URL = "https://crcmg.org.br/wp-content/uploads/2024/11/PROCESSO-COMPLETO-8.pdf"
 raw = (
     Path(sys.argv[1]).read_bytes()
     if len(sys.argv) > 1
-    else urlopen(URL, timeout=60).read()
+    else urlopen(Request(URL, headers={"User-Agent": "Portfolio-Daniel/1.0"}), timeout=60).read()
 )
 digest = hashlib.sha256(raw).hexdigest()
 assert digest == "099e5ecac93f3fc1e89f71f6465d27aa3c3f124a264cfbfecf75b688fdea51f7"
