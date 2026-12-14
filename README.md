@@ -29,6 +29,18 @@ O processamento aceita eventos fora de ordem e deduplica por tipo e id dentro do
 
 ## Resultado reproduzido
 
+### Automação da conferência em Excel
+
+A tarefa do Robot Framework lê o lote, chama o conciliador e entrega uma planilha com as linhas que precisam de conferência física. No exemplo, P1/2 fica com saldo de 2 e P2/1 com saldo de -1. A linha já conciliada fica fora da fila. Ao rejeitar um novo lote, a tarefa conserva a última planilha válida. O fluxo de portfólio foi criado com assistência de IA.
+
+~~~sh
+python -m pip install -r automacao/requirements.txt
+python -m robot -d resultado automacao/conferencia.robot
+python automacao/verificar.py
+~~~
+
+O arquivo gerado fica em `resultado/pendencias.xlsx`. Use `--variable LOTE:caminho.json` antes do arquivo .robot para processar outro lote.
+
 O lote de demonstração fecha a primeira linha em 100 unidades mesmo com uma repetição. A segunda linha tem saldo de duas unidades a receber em relação à nota. A terceira requer investigação por ausência de pedido e nota.
 
 ## Entrega acima do faturado
