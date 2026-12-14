@@ -41,6 +41,17 @@ python automacao/verificar.py
 
 O arquivo gerado fica em `resultado/pendencias.xlsx`. Use `--variable LOTE:caminho.json` antes do arquivo .robot para processar outro lote.
 
+### Consultar um lote processado
+
+O utilitário C# grava um documento por lote em LiteDB, um banco NoSQL local. Ele recebe a saída do conciliador. O conferente pode consultar as pendências mais tarde sem precisar do arquivo de entrada. Reprocessar o mesmo lote substitui seu documento em uma única operação, depois da validação. A consulta abre o banco em modo de leitura.
+
+~~~sh
+dotnet build historico/Historico.csproj -c Release
+python conciliar.py | dotnet historico/bin/Release/net8.0/Historico.dll guardar exemplo.db lote-1
+dotnet historico/bin/Release/net8.0/Historico.dll consultar exemplo.db lote-1
+python historico/verificar.py
+~~~
+
 O lote de demonstração fecha a primeira linha em 100 unidades mesmo com uma repetição. A segunda linha tem saldo de duas unidades a receber em relação à nota. A terceira requer investigação por ausência de pedido e nota.
 
 ## Entrega acima do faturado
